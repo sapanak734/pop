@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Pop Game</title>
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to top, #b7d6e2, #e2bcbc);
+      background-color: rgb(214, 222, 238);
+    }
+
+    #score, #timer {
+      position: fixed;
+      top: 10px;
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    #score { left: 10px; }
+    #timer { right: 10px; }
+
+    .balloon {
+      width: 60px;
+      height: 80px;
+      background: rgb(148, 123, 123);
+      border-radius: 50%;
+      position: absolute;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<div id="score">Score: 0</div>
+<div id="timer">Time: 120</div>
+
+<script>
+let score = 0;
+let timeLeft = 120;
+
+const scoreDisplay = document.getElementById("score");
+const timerDisplay = document.getElementById("timer");
+
+function createBalloon() {
+  const balloon = document.createElement("div");
+  balloon.classList.add("balloon");
+
+  // Random position
+  balloon.style.left = Math.random() * (window.innerWidth - 60) + "px";
+  balloon.style.top = Math.random() * (window.innerHeight - 80) + "px";
+
+  // Random color
+  const colors = ["red", "blue", "green", "yellow", "purple"];
+  balloon.style.background = colors[Math.floor(Math.random() * colors.length)];
+
+  // Click to pop
+  balloon.addEventListener("click", () => {
+    score++;
+    scoreDisplay.textContent = "Score: " + score;
+    balloon.remove();
+  });
+
+  document.body.appendChild(balloon);
+
+  // Remove after some time
+  setTimeout(() => {
+    if (balloon.parentNode) balloon.remove();
+  }, 2000);
+}
+
+// Create balloons repeatedly
+let balloonInterval = setInterval(createBalloon, 800);
+
+// Timer countdown
+let timerInterval = setInterval(() => {
+  timeLeft--;
+  timerDisplay.textContent = "Time: " + timeLeft;
+
+  if (timeLeft <= 0) {
+    clearInterval(timerInterval);
+    clearInterval(balloonInterval);
+
+    alert("Game Over! Your score: " + score);
+  }
+}, 1000);
+</script>
+
+</body>
+</html>
